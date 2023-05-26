@@ -147,4 +147,4 @@ Some nice utility InvGUIItems:
 
 - none lol
 
-If you have any other questions on how to use an InvGUI, don't hesitate to open an issue on GitHub!
+If you have any other questions on how to use an InvGUI, don't hesitate to [open a discussion!](https://github.com/kyfex-uwu/server-guis/discussions/new?category=q-a)
