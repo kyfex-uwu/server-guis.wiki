@@ -20,7 +20,7 @@ First, the `InvGUI.register` function takes in the internal name of the screen, 
 
 The optional builder function is for when most of a GUI is dynamically generated: think a shop or a map. The builder takes on the template, and returns an appropriate InvGUI.
 
-A nice helper function for generating the array is the `InvGUIItem.decode(String map, InvGUIItem.InvGUIEntry... itemKeys)` function: it takes in a string that is a "map" of the resulting inventory, and 
+A nice helper function for generating the array is the `InvGUIItem.decode(String map, InvGUIItem.InvGUIEntry... itemKeys)` function: it takes in a string that is a "map" of the resulting inventory, and returns an array of InvGUIItems made form that map. Any character in the map that doesn't have an entry will just be InvGUIItem.EMPTY (air).
 
 An example for all of this:
 
@@ -138,6 +138,10 @@ new RenderedInvGUIItem(
 	});
 ```
 </details>
+
+Some nice utility InvGUIItems:
+- `InvGUIItem.IMMOVABLE`: a black stained glass pane that does nothing
+- `InvGUIItem.EMPTY`: air that does nothing
 
 ## FAQs
 
