@@ -70,7 +70,7 @@ public static InvGUI.Template<Void> FRIENDS_LIST = new InvGUI.Template<>(
 
 We'll get back to InvGUIItems a little later, but now it's time for
 
-# Opening
+## Opening
 
 Opening a GUI is incredibly simple. There's just 2 steps:
 
@@ -84,7 +84,7 @@ Opening a GUI is incredibly simple. There's just 2 steps:
 
 And you're done! If that's too many steps, you can shrink it down to 1: `GUI_TEMPLATE.buildAndOpen(player, argument)` will merge both steps.
 
-# InvGUIItems
+## InvGUIItems
 
 An InvGUIItem is an element of the GUI. It's made up of an item and an optional click function, as follows:
 
