@@ -1,24 +1,20 @@
-There are 2 steps to using a custom GUI: registering them and opening them.
+There are 2 steps to using a custom GUI: creating them and opening them.
 
-## Registering
+## Creating
 
-To register a GUI, use the following static method:
+To create a GUI, you need to first create a template as follows:
 
-`InvGUI.register(String screenName, InvGUI.Template template);`
+`new InvGUI.Template(ScreenHandlerType<?> guiType, Text screenTitle, InvGUIItem[] items[, InvGUI.Builder<T> builderFunc])`
 
-where you can create a template as follows:
-
-`new InvGUI.Template(ScreenHandlerType<?> guiType, Text screenTitle, InvGUIItem[] items[, InvGUI.Builder builderFunc])`
-
-where the builderFunc is optional, and can just be a lambda: `(PlayerEntity player, InvGUI.Template template) -> InvGUI guiToDisplay`
+where the builderFunc is optional, and can just be a lambda: `(PlayerEntity player, InvGUI.Template template, T optionalArgument) -> InvGUI guiToDisplay`
 
 <br>
 
 ...okay that was a lot. What does it mean?
 
-First, the `InvGUI.register` function takes in the internal name of the screen, and a template to use for rendering it later. When opening this GUI, it will be opened with the type, title, and items of the template (optionally processed first by the builder function). For example, there could be a template with type `ScreenHandlerType.CRAFTING`, title "Ender Crafting", and items {`ENDER_PEARL`, `AIR`, `CHORUS_FRUIT`, `END_STONE`} (they would really be InvGUIItems, but pretend) and when you open it, it would open a crafting table screen with title "Ender Crafting" and end-related items in the first, third, and fourth slots.
+First, the `InvGUI.Template` constructor is, well, a template for any time the GUI is opened later. When calling `template.build(PlayerEntity player, T optionalArg)`, it will be opened with the type, title, and items of the template (optionally processed first by the builder function). For example, there could be a template with type `ScreenHandlerType.CRAFTING`, title "Ender Crafting", and items {`ENDER_PEARL`, `AIR`, `CHORUS_FRUIT`, `END_STONE`} (they would really be InvGUIItems, but pretend) and when you open it, it would open a crafting table screen with title "Ender Crafting" and end-related items in the first, third, and fourth slots.
 
-The optional builder function is for when most of a GUI is dynamically generated: think a shop or a map. The builder takes on the template, and returns an appropriate InvGUI.
+The optional builder function is for when most of a GUI is dynamically generated: think a shop or a map. The builder takes on the template, and returns an appropriate InvGUI. The builder function can also take a parameter, which needs to be passed in whenever this GUI is built as well. If you don't need the parameter. you can use InvGUI.Template.defaultBuilder instead, which has no parameter.
 
 A nice helper function for generating the array is the `InvGUIItem.decode(String map, InvGUIItem.InvGUIEntry... itemKeys)` function: it takes in a string that is a "map" of the resulting inventory, and returns an array of InvGUIItems made form that map. Any character in the map that doesn't have an entry will just be InvGUIItem.EMPTY (air).
 
@@ -28,9 +24,9 @@ An example for all of this:
   <summary>Code example</summary>
 
 ```java
-InvGUI.register("friendList", new InvGUI.Template(
+public static InvGUI.Template<Void> FRIENDS_LIST = new InvGUI.Template<>(
 	ScreenHandlerType.GENERIC_9X5,
-	Text.of("User List"),
+	Text.of("Friends List"),
 	InvGUIItem.decode(
 		"#########"+
 		"#   #   #"+
@@ -42,7 +38,7 @@ InvGUI.register("friendList", new InvGUI.Template(
 		new InvGUIItem(Blocks.RED_STAINED_GLASS, Text.of("First"),
 		(slotIndex, button, actionType, player, thisInv)->{
 			pageNumber=1;
-			InvGUI.get("friendList").buildAndOpen(player);
+			FRIENDS_LIST.buildAndOpen(player, null);
 		})),
 		new InvGUIItem.InvGUIEntry('(',
 			new InvGUIItem(...)),
@@ -58,17 +54,17 @@ InvGUI.register("friendList", new InvGUI.Template(
 				return toReturn;
 			}))
 	),
-	(PlayerEntity player, Template template)->{
+	(PlayerEntity player, InvGUI.Template<Void> template, Void unused)->{
 		InvGUIItem[] items = template.items.clone();
 		int[] map = {10,11,12,19,20,21,14,15,16,23,24,25};
 
 		String[] friends = getPlayerFriends(player);
 		for(int i=0;i<Math.min(12,friends.length);i++){
-			items[map[i]] = new InvGUIItem(Items.REDSTONE_BLOCK, friends[i]);
+			items[map[i]] = new InvGUIItem(Items.REDSTONE_BLOCK, Text.of(friends[i]));
 		}
 					
 		return new InvGUI(template.type, Text.of("Friends"), items);
-	}));
+	});
 ```
 </details>
 
@@ -76,21 +72,17 @@ We'll get back to InvGUIItems a little later, but now it's time for
 
 # Opening
 
-Opening a GUI is incredibly simple. There's just 3 steps:
+Opening a GUI is incredibly simple. There's just 2 steps:
 
-1. Get the GUI
+1. Build the GUI (this is needed if you have a RenderableGUIItem, or a build function for your GUI. But even if you don't have either of these things, you still need to use this function)
 
-`InvGUI.get(guiName)` (guiName is a string, and it's whatever you used to `InvGUI.register` your GUI
+`GUI_TEMPLATE.build(player, argument)` (where player is the PlayerEntity that will view the GUI, and argument is the optional argument. if your gui does not need an argument, you can pass in null)
 
-2. Build the GUI (this is needed if you have a RenderableGUIItem, or a build function for your GUI. But even if you don't have either of these things, you still need to use this function)
+2. Open the GUI
 
-`InvGUI.get(guiName).build(player)` (where player is the PlayerEntity that will view the GUI)
+`GUI_TEMPLATE.build(player, argument).open(player)` (again, player is the PlayerEntity that will view the GUI)
 
-3. Open the GUI
-
-`InvGUI.get(guiName).build(player).open(player)` (again, player is the PlayerEntity that will view the GUI)
-
-And you're done! If that's too many steps, you can shrink it down to 1: `InvGUI.getBuildAndOpen(guiName, player)` will merge all 3 steps into 1. Additionally, you can use `InvGUI.get(guiName).buildAndOpen(player)` instead.
+And you're done! If that's too many steps, you can shrink it down to 1: `GUI_TEMPLATE.buildAndOpen(player, argument)` will merge both steps.
 
 # InvGUIItems
 
