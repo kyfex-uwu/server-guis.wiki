@@ -1,10 +1,10 @@
 To make your mod include this mod, follow these steps:
 
-1. Edit `fabric.mod.json` (your_mod/src/main/resources, probably) and add `"server-guis": "~0.0.3"` (or whatever version you want to target) to the `"depends"` field'
+1. Edit `fabric.mod.json` (your_mod/src/main/resources, probably) and add `"server-guis": "~0.0.4"` (or whatever version you want to target) to the `"depends"` field'
 ```json
 "depends": {
   [...]
-  "server-guis": "~0.0.3"
+  "server-guis": "~0.0.4"
 },
 ```
 2. Edit `build.gradle` and add `maven { url = "https://mods.kyfexuwu.com/" }` to the `repositories` block.
@@ -14,11 +14,11 @@ repositories{
   maven { url = "https://mods.kyfexuwu.com/" }
 }
 ```
-3. Still in `build.gradle`, add `modImplementation("com.kyfexuwu:server-guis:0.0.3")` to the `dependencies` block.
+3. Still in `build.gradle`, add `modImplementation("com.kyfexuwu:server-guis:0.0.4")` to the `dependencies` block.
 ```gradle
 dependencies {
   [...]
-  modImplementation("com.kyfexuwu:server-guis:0.0.3")
+  modImplementation("com.kyfexuwu:server-guis:0.0.4")
 }
 ```
 4. Finally, reload Gradle to apply your changes and to use Server GUIs in your project.
