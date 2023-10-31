@@ -1,26 +1,48 @@
 To make your mod include this mod, follow these steps:
 
-1. Edit `fabric.mod.json` (your_mod/src/main/resources, probably) and add `"server-guis": "~0.0.6"` (or whatever version you want to target) to the `"depends"` field'
+1. Edit `gradle.properties` and add these values (replace `[version]` and `[minecraft_version]` with your values)
+```properties
+# Server GUIs
+  server_guis_version = [version]
+  server_guis_minecraft_version = [minecraft_version]
+```
+2. Edit `fabric.mod.json` and add to the `"depends"` field' (replace `[version]` with your version, the most updated version is `0.0.6`)
 ```json
 "depends": {
   [...]
-  "server-guis": "~0.0.6"
+  "server-guis": "~[version]"
 },
 ```
-2. Edit `build.gradle` and add `maven { url = "https://mods.kyfexuwu.com/" }` to the `repositories` block.
+<details>
+  <summary>Possible values for [version] and [minecraft_version]</summary><br>
+
+  | Mod Versions |
+  | - |
+  | 0.0.6 |
+
+  | Minecraft Versions |
+  | - |
+  | 1.20.1 |
+  | 1.19.4 |
+</details>
+<br>
+
+3. Edit `build.gradle` and add to the `repositories` block.
 ```gradle
 repositories{
   [...]
   maven { url = "https://mods.kyfexuwu.com/" }
 }
 ```
-3. Still in `build.gradle`, add `modImplementation("com.kyfexuwu:server-guis-1.20.1:0.0.6")` to the `dependencies` block. (Make sure you replace "1.20.1" with whatever version you want to target.)
+4. Still in `build.gradle`, add  to the `dependencies` block. (copy this as-is, no need to replace anything here)
 ```gradle
 dependencies {
   [...]
-  modImplementation("com.kyfexuwu:server-guis:0.0.6-1.20.1")
+  modImplementation("com.kyfexuwu.server-guis:server-guis-${server_guis_minecraft_version}:${server_guis_version}")
 }
 ```
-4. Finally, reload Gradle to apply your changes and to use Server GUIs in your project.
+5. Finally, reload Gradle to apply your changes and to use Server GUIs in your project.
+
+If you ever want to change the mod version, change `server_guis_version` in `gradle.properties`, and then reload Gradle.
 
 If you have any questions, please [open a new discussion](https://github.com/kyfex-uwu/server-guis/discussions/new?category=q-a) to ask.
