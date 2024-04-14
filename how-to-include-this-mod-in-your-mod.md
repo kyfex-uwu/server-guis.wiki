@@ -38,7 +38,7 @@ repositories{
 ```gradle
 dependencies {
   [...]
-  modImplementation("com.kyfexuwu.server-guis:server-guis-${server_guis_minecraft_version}:${server_guis_version}")
+  modImplementation("com.kyfexuwu.server-guis:${server_guis_minecraft_version}:${server_guis_version}")
 }
 ```
 5. Finally, reload Gradle to apply your changes and to use Server GUIs in your project.
