@@ -6,11 +6,11 @@ To make your mod include this mod, follow these steps:
   server_guis_version = [version]
   server_guis_minecraft_version = [minecraft_version]
 ```
-2. Edit `fabric.mod.json` and add to the `"depends"` field' (replace `[version]` with your version, the most updated version is `0.0.6`)
+2. Edit `fabric.mod.json` and add to the `"depends"` field'
 ```json
 "depends": {
   [...]
-  "server-guis": "~[version]"
+  "server-guis": "~${server_guis_version}"
 },
 ```
 <details>
